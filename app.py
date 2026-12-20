@@ -1,3 +1,4 @@
+
 import streamlit as st
 
 st.set_page_config(page_title="MyDay App", page_icon="🔥")
@@ -29,12 +30,10 @@ elif menu == "Expense Splitter":
     st.header("💸 Expense Splitter")
     names = st.text_input("Perugal, comma potu podu", "Tharun, Amma, Appa, Anna")
     people = [n.strip() for n in names.split(",") if n.strip()]
-
     amounts = []
     for name in people:
         amt = st.number_input(f"{name} evlo selavu panna? (₹)", 0, 100000, 0, key=name)
         amounts.append(amt)
-
     if people and st.button("Calculate Pannu"):
         total = sum(amounts)
         share = total / len(people)
@@ -51,4 +50,23 @@ elif menu == "Expense Splitter":
 
 elif menu == "Study Planner":
     st.header("📚 Study Planner")
-    st.write("Adutha step la varum.")
+    subject = st.text_input("Subject peru", "Maths")
+    target_hours = st.number_input("Innaiku target hours", 1, 12, 3)
+    done_hours = st.slider("Evlo hours mudichita?", 0, int(target_hours), 0)
+
+    progress = done_hours / target_hours
+    st.progress(progress)
+    st.write(f"**{subject}:** {done_hours} / {target_hours} hours mudinjidhu")
+
+    if done_hours >= target_hours:
+        st.success("🔥 Target complete da! Super!")
+        st.balloons()
+    else:
+        st.info(f"Innum {target_hours - done_hours} hours iruku, mudichidu!")
+
+    st.subheader("✅ Innaiku Tasks")
+    task1 = st.checkbox("DSA 3 problems")
+    task2 = st.checkbox("App project work")
+    task3 = st.checkbox("Revision")
+    done = sum([task1, task2, task3])
+    st.write(f"Tasks mudinjadhu: **{done} / 3**")
