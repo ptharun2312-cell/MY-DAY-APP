@@ -1,40 +1,45 @@
+
 import streamlit as st
+import streamlit.components.v1 as components
 
 st.set_page_config(page_title="MyDay App", page_icon="🔥")
-def play_sound(url):
-    st.audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg", autoplay=True)
 
+def play_sound(url=""):
+    components.html("""
+    <script>
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(220, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(110, ctx.currentTime + 0.8);
+    gain.gain.setValueAtTime(0.3, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.8);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.8);
+    </script>
+    """, height=0)
 
 st.markdown("""
 <style>
-.stApp {
-    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
-}
-h1, h2, h3, p, label {
-    color: white !important;
-}
-section[data-testid="stSidebar"] {
-    background-color: #1a1a2e;
-}
-.stButton > button {
-    background-color: #ff6b6b;
-    color: white;
-    border-radius: 20px;
-    font-weight: bold;
-}
+.stApp { background: linear-gradient(135deg, #667eea, #764ba2, #f093fb); }
+h1, h2, h3, p, label { color: white !important; }
+section[data-testid="stSidebar"] { background-color: #1a1a2e; }
+.stButton > button { background-color: #ff6b6b; color: white; border-radius: 20px; font-weight: bold; }
 </style>
 """, unsafe_allow_html=True)
 
 st.title("🔥 MyDay App")
-
 menu = st.sidebar.selectbox("Select Pannu", ["Home", "Trip Planner", "Expense Splitter", "Study Planner"])
 
 if menu == "Home":
     st.header("Vanakkam! 👋")
     st.write("Left side la irundhu oru section select pannu.")
-    if st.button("🔊 Sound Test Pannu"):
-        play_sound("https://www.soundjay.com/buttons/sounds/button-09a.mp3")
-        st.success("Sound ketucha da?")
+    if st.button("🔊 EHHHH Sound Test"):
+        play_sound()
+        st.success("EHHHH ketucha da? 😂")
 
 elif menu == "Trip Planner":
     st.header("✈️ Family Trip Plan")
@@ -61,7 +66,7 @@ elif menu == "Expense Splitter":
         amt = st.number_input(f"{name} evlo selavu panna? (₹)", 0, 100000, 0, key=name)
         amounts.append(amt)
     if people and st.button("Calculate Pannu"):
-        play_sound("https://www.soundjay.com/buttons/sounds/button-09a.mp3")
+        play_sound()
         total = sum(amounts)
         share = total / len(people)
         st.success(f"Total Selavu: ₹{total}")
@@ -80,20 +85,17 @@ elif menu == "Study Planner":
     subject = st.text_input("Subject peru", "Maths")
     target_hours = st.number_input("Innaiku target hours", 1, 12, 3)
     done_hours = st.slider("Evlo hours mudichita?", 0, int(target_hours), 0)
-    progress = done_hours / target_hours
-    st.progress(progress)
+    st.progress(done_hours / target_hours)
     st.write(f"**{subject}:** {done_hours} / {target_hours} hours mudinjidhu")
     if done_hours >= target_hours:
         st.success("🔥 Target complete da! Super!")
         st.balloons()
-        play_sound("https://www.soundjay.com/buttons/sounds/button-09a.mp3")
+        play_sound()
     else:
         st.info(f"Innum {target_hours - done_hours} hours iruku, mudichidu!")
     st.subheader("✅ Innaiku Tasks")
     task1 = st.checkbox("DSA 3 problems")
     task2 = st.checkbox("App project work")
     task3 = st.checkbox("Revision")
-    done = sum([task1, task2, task3])
-    st.write(f"Tasks mudinjadhu: **{done} / 3**")
-
+    st.write(f"Tasks mudinjadhu: **{sum([task1, task2, task3])} / 3**")
         
