@@ -16,20 +16,38 @@ elif menu == "Trip Planner":
     st.write("**Day 4:** Madurai → Thanjavur")
     st.write("**Day 5-6:** Thanjavur → Chennai Velachery + SRM KTR")
     st.write("**Day 7:** Chennai → Trichy")
-
     st.subheader("💰 Budget Calculator")
     people = st.number_input("Evlo per?", 1, 20, 4)
     room = st.number_input("Room selavu (₹)", 0, 100000, 15000)
     food = st.number_input("Food selavu (₹)", 0, 100000, 12000)
     petrol = st.number_input("Petrol / Travel (₹)", 0, 100000, 10000)
-
     total = room + food + petrol
     st.success(f"Total Budget: ₹{total}")
     st.info(f"Oru aaluku: ₹{total // people}")
 
 elif menu == "Expense Splitter":
     st.header("💸 Expense Splitter")
-    st.write("Adutha step la varum.")
+    names = st.text_input("Perugal, comma potu podu", "Tharun, Amma, Appa, Anna")
+    people = [n.strip() for n in names.split(",") if n.strip()]
+
+    amounts = []
+    for name in people:
+        amt = st.number_input(f"{name} evlo selavu panna? (₹)", 0, 100000, 0, key=name)
+        amounts.append(amt)
+
+    if people and st.button("Calculate Pannu"):
+        total = sum(amounts)
+        share = total / len(people)
+        st.success(f"Total Selavu: ₹{total}")
+        st.info(f"Oru aal share: ₹{share:.0f}")
+        for name, amt in zip(people, amounts):
+            balance = amt - share
+            if balance > 0:
+                st.write(f"✅ **{name}** ku ₹{balance:.0f} thirumba varanum")
+            elif balance < 0:
+                st.write(f"🔴 **{name}** ₹{abs(balance):.0f} kudukkanum")
+            else:
+                st.write(f"👍 **{name}** correct ah kuduthutaanga")
 
 elif menu == "Study Planner":
     st.header("📚 Study Planner")
