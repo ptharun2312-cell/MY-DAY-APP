@@ -1,9 +1,9 @@
 import streamlit as st
 
 st.set_page_config(page_title="MyDay App", page_icon="🔥")
-
 def play_sound(url):
-    st.markdown(f'<audio autoplay><source src="{url}"></audio>', unsafe_allow_html=True)
+    st.audio("https://actions.google.com/sounds/v1/alarms/beep_short.ogg", autoplay=True)
+
 
 st.markdown("""
 <style>
